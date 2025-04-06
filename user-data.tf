@@ -1,4 +1,6 @@
 locals {
+  advertise_tags = join(",", [for t in var.tags : "tag:${t}"])
+
   cloud_init = <<EOF
 #cloud-config
 
@@ -10,7 +12,7 @@ runcmd:
   # Generate an auth key from your Admin console
   # https://login.tailscale.com/admin/settings/keys
   # and replace the placeholder below
-  - ['tailscale', 'up', '--advertise-routes=${local.vpc_cidr}', '--auth-key=${var.auth_key}']
+  - ['tailscale', 'up', '--advertise-routes=${local.vpc_cidr}', '--advertise-tags=${local.advertise_tags}', '--auth-key=${var.auth_key}']
   # (Optional) Include this line to make this node available over Tailscale SSH
   - ['tailscale', 'set', '--ssh']
 EOF

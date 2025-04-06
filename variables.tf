@@ -25,3 +25,17 @@ For security reasons, set the auth key to expire in 1 day and *not* be reusable.
 If this subnet router is recreated, a new auth key is necessary to register with Tailscale.
 EOF
 }
+
+variable "tags" {
+  type    = list(string)
+  default = []
+
+  description = <<EOF
+A list of tags that will be used to register this node with tailscale.
+This module will add `tag:` prefix so don't add it.
+
+Before adding a tag here, the tag must be added in the tailscale admin.
+
+See https://tailscale.com/kb/1068/tags for more information on tailscale tags.
+EOF
+}
