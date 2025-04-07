@@ -1,19 +1,10 @@
-data "aws_ami" "this" {
-  most_recent = true
-  owners      = ["099720109477"] # Canonical
+// AWS publishes the latest recommended AMI for Linux ECS Instances
+// See https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html
+data "aws_ssm_parameters_by_path" "ecs_ami" {
+  path = "/aws/service/ecs/optimized-ami/amazon-linux-2/recommended"
+}
 
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "architecture"
-    values = ["x86_64"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
+locals {
+  image_id_index = index(data.aws_ssm_parameters_by_path.ecs_ami.names, "/aws/service/ecs/optimized-ami/amazon-linux-2/recommended/image_id")
+  ami            = nonsensitive(data.aws_ssm_parameters_by_path.ecs_ami.values[local.image_id_index])
 }

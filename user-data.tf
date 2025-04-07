@@ -2,18 +2,21 @@ locals {
   advertise_tags = join(",", [for t in var.tags : "tag:${t}"])
 
   cloud_init = <<EOF
-#cloud-config
+#!/bin/bash
 
-runcmd:
-  # One-command install, from https://tailscale.com/download/
-  - ['sh', '-c', 'curl -fsSL https://tailscale.com/install.sh | sh']
-  # Set sysctl settings for IP forwarding (useful when configuring an exit node)
-  - ['sh', '-c', "echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf && echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf && sudo sysctl -p /etc/sysctl.d/99-tailscale.conf" ]
-  # Generate an auth key from your Admin console
-  # https://login.tailscale.com/admin/settings/keys
-  # and replace the placeholder below
-  - ['tailscale', 'up', '--advertise-routes=${local.vpc_cidr}', '--advertise-tags=${local.advertise_tags}', '--auth-key=${var.auth_key}']
-  # (Optional) Include this line to make this node available over Tailscale SSH
-  - ['tailscale', 'set', '--ssh']
+yum install -y yum-utils
+yum-config-manager --add-repo https://pkgs.tailscale.com/stable/amazon-linux/2/tailscale.repo
+yum install -y tailscale
+systemctl enable --now tailscaled
+
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sysctl -p /etc/sysctl.d/99-tailscale.conf
+
+tailscale up \
+  --advertise-routes=${local.vpc_cidr} \
+  --advertise-tags=${local.advertise_tags} \
+  --auth-key=${var.auth_key}
+
 EOF
 }

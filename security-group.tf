@@ -8,20 +8,38 @@ resource "aws_security_group" "this" {
   }
 }
 
-resource "aws_security_group_rule" "this-http-to-world" {
+resource "aws_security_group_rule" "this-vpn4-from-world" {
   security_group_id = aws_security_group.this.id
-  type              = "egress"
-  protocol          = "tcp"
-  from_port         = 80
-  to_port           = 80
+  type              = "ingress"
+  protocol          = "udp"
+  from_port         = 41641
+  to_port           = 41641
   cidr_blocks       = ["0.0.0.0/0"]
 }
 
-resource "aws_security_group_rule" "this-https-to-world" {
+resource "aws_security_group_rule" "this-vpn6-from-world" {
+  security_group_id = aws_security_group.this.id
+  type              = "ingress"
+  protocol          = "udp"
+  from_port         = 41641
+  to_port           = 41641
+  ipv6_cidr_blocks  = ["::/0"]
+}
+
+resource "aws_security_group_rule" "this-4-to-world" {
   security_group_id = aws_security_group.this.id
   type              = "egress"
-  protocol          = "tcp"
-  from_port         = 443
-  to_port           = 443
+  protocol          = "-1"
+  from_port         = 0
+  to_port           = 0
   cidr_blocks       = ["0.0.0.0/0"]
+}
+
+resource "aws_security_group_rule" "this-6-to-world" {
+  security_group_id = aws_security_group.this.id
+  type              = "egress"
+  protocol          = "-1"
+  from_port         = 0
+  to_port           = 0
+  ipv6_cidr_blocks  = ["::/0"]
 }
