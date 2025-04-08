@@ -18,6 +18,7 @@ EOF
 
 variable "auth_key" {
   type        = string
+  sensitive   = true
   description = <<EOF
 Use an auth key to automatically register the subnet router with Tailscale.
 Visit [Keys](https://login.tailscale.com/admin/settings/keys) to create an auth key.
