@@ -8,22 +8,22 @@ resource "aws_security_group" "this" {
   }
 }
 
-resource "aws_security_group_rule" "this-vpn4-from-world" {
+resource "aws_security_group_rule" "this-vpn4-from-self" {
   security_group_id = aws_security_group.this.id
   type              = "ingress"
   protocol          = "udp"
   from_port         = 41641
   to_port           = 41641
-  cidr_blocks       = ["0.0.0.0/0"]
+  self              = true
 }
 
-resource "aws_security_group_rule" "this-vpn6-from-world" {
+resource "aws_security_group_rule" "this-vpn6-from-self" {
   security_group_id = aws_security_group.this.id
   type              = "ingress"
   protocol          = "udp"
   from_port         = 41641
   to_port           = 41641
-  ipv6_cidr_blocks  = ["::/0"]
+  self              = true
 }
 
 resource "aws_security_group_rule" "this-4-to-world" {
