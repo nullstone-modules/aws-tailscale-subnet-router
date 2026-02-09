@@ -8,16 +8,7 @@ resource "aws_security_group" "this" {
   }
 }
 
-resource "aws_security_group_rule" "this-vpn4-from-self" {
-  security_group_id = aws_security_group.this.id
-  type              = "ingress"
-  protocol          = "udp"
-  from_port         = 41641
-  to_port           = 41641
-  self              = true
-}
-
-resource "aws_security_group_rule" "this-vpn6-from-self" {
+resource "aws_security_group_rule" "this-vpn-from-self" {
   security_group_id = aws_security_group.this.id
   type              = "ingress"
   protocol          = "udp"
