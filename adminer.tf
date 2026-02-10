@@ -1,14 +1,23 @@
-resource "aws_iam_user" "adminer" {
-  name = "adminer-${local.resource_name}"
-  tags = local.tags
+resource "aws_iam_role" "adminer" {
+  name               = "adminer-${local.resource_name}"
+  tags               = local.tags
+  assume_role_policy = data.aws_iam_policy_document.adminer_assume.json
 }
 
-resource "aws_iam_access_key" "adminer" {
-  user = aws_iam_user.adminer.name
+data "aws_iam_policy_document" "adminer_assume" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "AWS"
+      identifiers = [local.ns_agent_user_arn]
+    }
+  }
 }
 
-resource "aws_iam_user_policy" "adminer" {
-  user   = aws_iam_user.adminer.name
+resource "aws_iam_role_policy" "adminer" {
+  role   = aws_iam_role.adminer.name
   policy = data.aws_iam_policy_document.adminer.json
 }
 
