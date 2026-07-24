@@ -4,8 +4,14 @@ resource "aws_iam_instance_profile" "this" {
 }
 
 resource "aws_key_pair" "admin" {
+  count = var.admin_ssh_public_key == "" ? 0 : 1
+
   key_name   = "admin-${local.resource_name}"
   public_key = var.admin_ssh_public_key
+}
+
+locals {
+  admin_key_name = try(aws_key_pair.admin[0].key_name, null)
 }
 
 resource "aws_instance" "this" {
@@ -19,5 +25,5 @@ resource "aws_instance" "this" {
   user_data                   = local.cloud_init
   tags                        = merge(local.tags, { Name = local.resource_name })
   associate_public_ip_address = true
-  key_name                    = aws_key_pair.admin.key_name
+  key_name                    = local.admin_key_name
 }

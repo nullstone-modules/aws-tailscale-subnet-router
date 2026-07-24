@@ -1,9 +1,15 @@
 variable "admin_ssh_public_key" {
-  type        = string
+  type    = string
+  default = ""
+
   description = <<EOF
 The admin SSH public key to add to the subnet router's authorized_keys file.
 This allows an admin to access the subnet router over SSH.
 This parameter is only used at launch time, changing it will have no effect.
+
+This is optional. The instance is registered with AWS Systems Manager,
+so an admin can always open a shell using `aws ssm start-session`.
+If left empty, no EC2 key pair is created and there is no SSH access.
 EOF
 }
 

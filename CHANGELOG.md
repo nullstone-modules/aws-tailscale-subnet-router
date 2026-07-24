@@ -1,3 +1,6 @@
+# 0.2.1 (Jul 24, 2026)
+* Made `admin_ssh_public_key` optional. When empty, no EC2 key pair is created; admins can use AWS Systems Manager (`aws ssm start-session`) for shell access.
+
 # 0.2.0 (Jun 19, 2026)
 * Upgraded `nullstone-io/ns` provider to `~> 0.11.0`.
 * Used `aws_tags` from `data.ns_workspace` to tag all resources via provider `default_tags`.
