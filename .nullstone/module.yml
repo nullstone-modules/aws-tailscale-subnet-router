@@ -4,6 +4,7 @@ friendly_name: Tailscale Subnet Router
 description: Creates a Tailscale subnet router to access private resources on an AWS VPC
 category: app
 subcategory: server
+app_type: packaged
 provider_types:
     - aws
 platform: tailscale
