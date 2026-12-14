@@ -1,3 +1,8 @@
+# 0.3.0 (Dec 14, 2026)
+* Allowed `sts:SetSourceIdentity` in the `adminer` role trust policy; Nullstone sets a source identity when assuming the role.
+* Added `session_duration` (3600) to the `adminer` output. The output is now `{ role_arn, session_duration }`.
+* Fixed the SSM document ARNs in the `adminer` policy to use the instance's region instead of `us-east-1`.
+
 # 0.2.2 (Sep 21, 2026)
 * Tagged the instance root EBS volume with the workspace tags. Provider `default_tags` only reach the volume at instance creation.
 

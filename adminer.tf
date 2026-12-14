@@ -6,8 +6,12 @@ resource "aws_iam_role" "adminer" {
 
 data "aws_iam_policy_document" "adminer_assume" {
   statement {
-    effect  = "Allow"
-    actions = ["sts:AssumeRole"]
+    effect = "Allow"
+
+    actions = [
+      "sts:AssumeRole",
+      "sts:SetSourceIdentity",
+    ]
 
     principals {
       type        = "AWS"
@@ -29,8 +33,8 @@ data "aws_iam_policy_document" "adminer" {
 
     resources = [
       aws_instance.this.arn,
-      "arn:aws:ssm:us-east-1::document/AWS-StartSSHSession",
-      "arn:aws:ssm:us-east-1::document/AWS-StartPortForwardingSessionToRemoteHost",
+      "arn:aws:ssm:${local.region}::document/AWS-StartSSHSession",
+      "arn:aws:ssm:${local.region}::document/AWS-StartPortForwardingSessionToRemoteHost",
     ]
   }
 }
