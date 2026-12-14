@@ -33,8 +33,8 @@ data "aws_iam_policy_document" "adminer" {
 
     resources = [
       aws_instance.this.arn,
-      "arn:aws:ssm:${local.region}::document/AWS-StartSSHSession",
-      "arn:aws:ssm:${local.region}::document/AWS-StartPortForwardingSessionToRemoteHost",
+      "arn:aws:ssm:*::document/AWS-StartSSHSession",
+      "arn:aws:ssm:*::document/AWS-StartPortForwardingSessionToRemoteHost",
     ]
   }
 }
